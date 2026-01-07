@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Signup</title>
+</head>
+<body>
+    <h2>Test Role-Based Signup</h2>
+    
+    <h3>Test Admin Signup</h3>
+    <button onclick="testAdminSignup()">Create Admin Account</button>
+    
+    <h3>Test User Signup</h3>
+    <button onclick="testUserSignup()">Create User Account</button>
+    
+    <div id="result"></div>
+
+    <script>
+        async function testAdminSignup() {
+            const response = await fetch('http://localhost:8081/api/auth/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: 'testadmin@test.com',
+                    password: 'admin123',
+                    firstName: 'Test',
+                    lastName: 'Admin',
+                    role: 'ROLE_ADMIN'
+                })
+            });
+            const result = await response.text();
+            document.getElementById('result').innerHTML = `<h4>Admin Signup Result:</h4><pre>${result}</pre>`;
+        }
+
+        async function testUserSignup() {
+            const response = await fetch('http://localhost:8081/api/auth/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: 'testuser@test.com',
+                    password: 'user123',
+                    firstName: 'Test',
+                    lastName: 'User',
+                    role: 'ROLE_USER'
+                })
+            });
+            const result = await response.text();
+            document.getElementById('result').innerHTML = `<h4>User Signup Result:</h4><pre>${result}</pre>`;
+        }
+    </script>
+</body>
+</html>
